@@ -44,4 +44,32 @@ new idea for line structure
 
 <priority> "Message" @<time> @<date> 
 
-Priority and message, required ones are at start.. And time date come later, identified by @ before them. 
+Priority and message, required ones are at start.. And time date come later, identified by @ before them.
+
+And the best part about putting `"Message"` in quotes is that if someone puts an `@` inside the message (like an email or Discord handle)
+, it won't accidentally break the `@time`/`@date` parser. Plus `@time` always has `:` and `@date` always has `-`, so the user can write 
+`@time @date` or `@date @time` in any order and it still parses cleanly!
+
+Also finally broke the Rust vs Zig deadlock I've been stuck in for weeks (155h in Rust vs 24h in Zig on Hackatime lol). Going 
+with **Zig** for this one-- feels like the right size project to actually level up my Zig, and getting tiny static binaries that 
+can easily run on a Raspberry Pi with barely any RAM fits the whole goal. Named it **`nudge`**.
+
+Then I hit two things I completely forgot while designing the file format:
+1. How do I remember *when* a recurring 4h task last fired without polluting my clean text file with ugly timestamps?
+2. How do I mark a task as `done` or delete one in the middle of the file from the CLI?
+
+For #1, thinking of keeping a separate tiny `state.bin` file that just stores fixed-size `[u64 task_hash, i64 last_fired_timestamp]`
+entries (16 bytes per task!!). That way `tasks.txt` stays 100% human-readable and clean.
+For #2, realized I don't need any crazy in-place binary patching or hash tables for `tasks.txt`
+(I literally almost hyper-optimized a 1.5 KB file before writing a single line of code-- cuz my brain thought
+entire Super Mario Bros was 40 KB and having that level of optimization in my work too lmao).
+`nudge ls` can just print line numbers, and `nudge done <num>` can stream lines to a `.tmp` file, skip/move the target
+line to `done.txt`, and atomic-rename it back. Crash-proof and fast.
+
+Started the actual Zig code tonight (`zig init`) and wrote the line parser:
+- Learned the hard way not to trust ZLS alone and just run `zig test`
+- `tokenizeAny` > `splitAny` when dealing with arbitrary spaces between `@` tokens
+- Looping over `@` tokens with `while` handles 0, 1, or 2 modifiers in any order without ugly positional logic
+- Forgot for a minute that `next()` returns `[]const u8` and not `u8`, `std.fmt.parseInt` fixed that right up
+
+Currently it's all working fine.. Signing off on 29/11/2026 at 2:30AM. Let's see what I do tmrw!
