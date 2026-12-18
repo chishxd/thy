@@ -22,9 +22,8 @@ I'm Chish, a CS student who builds low-level things to understand them: a Chip-8
       <a href="https://github.com/chishxd" target="_blank" rel="noopener"><img src="/buttons/github-check.gif" width="88" height="31" alt="Check out my GitHub"></a>
       <a href="https://www.daftpunk.com" target="_blank" rel="noopener"><img src="/buttons/daft-punk.gif" width="88" height="31" alt="Daft Punk"></a>
       <a href="https://one-piece.com" target="_blank" rel="noopener"><img src="/buttons/one-piece.jpg" width="88" height="31" alt="One Piece"></a>
-      <a href="https://www.reddit.com/r/FuckMicrosoft/" target="_blank" rel="noopener"><img src="/buttons/hatems.gif" width="88" height="31" alt="Hate MS"></a>
-      <a href="TODO-human" target="_blank" rel="noopener"><img src="/buttons/human.png" width="88" height="31" alt="Made by a human"></a>
-      <a href="TODO-discord" target="_blank" rel="noopener"><img src="/buttons/discord.png" width="88" height="31" alt="Discord"></a>
+      <a><img src="/buttons/human.png" width="88" height="31" alt="Made by a human"></a>
+      <a title="Discord @chishxd"><img src="/buttons/discord.png" width="88" height="31" alt="Discord"></a>
       <a href="https://kernel.org/" target="_blank" rel="noopener"><img src="/buttons/linuxnow.jpg" width="88" height="31" alt="Linux Now"></a>
     </div>
     <div aria-hidden="true">
@@ -42,9 +41,8 @@ I'm Chish, a CS student who builds low-level things to understand them: a Chip-8
       <a tabindex="-1" href="https://github.com/chishxd" target="_blank" rel="noopener"><img src="/buttons/github-check.gif" width="88" height="31" alt=""></a>
       <a tabindex="-1" href="https://www.daftpunk.com" target="_blank" rel="noopener"><img src="/buttons/daft-punk.gif" width="88" height="31" alt=""></a>
       <a tabindex="-1" href="https://one-piece.com" target="_blank" rel="noopener"><img src="/buttons/one-piece.jpg" width="88" height="31" alt=""></a>
-      <a tabindex="-1" href="https://www.reddit.com/r/FuckMicrosoft/" target="_blank" rel="noopener"><img src="/buttons/hatems.gif" width="88" height="31" alt=""></a>
-      <a tabindex="-1" href="TODO-human" target="_blank" rel="noopener"><img src="/buttons/human.png" width="88" height="31" alt=""></a>
-      <a tabindex="-1" href="TODO-discord" target="_blank" rel="noopener"><img src="/buttons/discord.png" width="88" height="31" alt=""></a>
+      <a tabindex="-1"><img src="/buttons/human.png" width="88" height="31" alt=""></a>
+      <a tabindex="-1" title="Discord @chishxd"><img src="/buttons/discord.png" width="88" height="31" alt=""></a>
       <a tabindex="-1" href="https://kernel.org/" target="_blank" rel="noopener"><img src="/buttons/linuxnow.jpg" width="88" height="31" alt=""></a>
     </div>
   </div>
