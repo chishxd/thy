@@ -3,13 +3,10 @@
 {% block content %}
 <div class="h-card intro">
   <img class="u-photo avatar" src="{{ get_url(path='sans.jpg') }}" alt="Chish">
-  <div class="intro-text">
-    <a class="p-name u-url" rel="me" href="{{ config.base_url }}" hidden>Chish</a>
-    <span class="p-note" hidden>{{ config.description }}</span>
-    <div>{{ section.content | safe }}</div>
-  </div>
+  <a class="p-name u-url" rel="me" href="{{ config.base_url }}" hidden>Chish</a>
+  <span class="p-note" hidden>{{ config.description }}</span>
+  {{ section.content | safe }}
 </div>
-
 
 {% set blogs = get_section(path="blog/_index.md") %}
 {% if blogs.pages %}
@@ -28,23 +25,22 @@
 <p><a href="{{ blogs.permalink }}">all posts</a></p>
 {% endif %}
 
-
 {% set devlogs = get_section(path="devlogs/_index.md") %}
 {% if devlogs.subsections %}
 <hr>
 <h2>Recent devlogs</h2>
 <ul>
-{% for devlog_path in devlogs.subsections %}
-{% set devlog = get_section(path=devlog_path) %}
-<li>
-  <a href="{{ devlog.permalink }}">{{ devlog.title }}</a>
-  {% if devlog.pages %}
-    {% set latest = devlog.pages | first %}
-    {% if latest.date %}<small>latest entry {{ latest.date | date(format="%Y-%m-%d") }}</small>{% endif %}
-  {% endif %}
-  {% if devlog.description %}<p>{{ devlog.description }}</p>{% endif %}
-</li>
-{% endfor %}
+  {% for devlog_path in devlogs.subsections %}
+  {% set devlog = get_section(path=devlog_path) %}
+  <li>
+    <a href="{{ devlog.permalink }}">{{ devlog.title }}</a>
+    {% if devlog.pages %}
+      {% set latest = devlog.pages | first %}
+      {% if latest.date %}<small>latest entry {{ latest.date | date(format="%Y-%m-%d") }}</small>{% endif %}
+    {% endif %}
+    {% if devlog.description %}<p>{{ devlog.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
 </ul>
 <p><a href="{{ devlogs.permalink }}">all devlogs</a></p>
 {% endif %}

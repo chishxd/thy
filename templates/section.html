@@ -3,9 +3,8 @@
 {% block content %}
 <h1>{{ section.title }}</h1>
 {% if section.description %}<p>{{ section.description }}</p>{% endif %}
-<hr>
-
 {{ section.content | safe }}
+<hr>
 
 {% if section.subsections %}
 <ul>
@@ -20,13 +19,12 @@
 {% endif %}
 
 {% if section.pages %}
-<div class="h-feed post-feed">
+<div class="h-feed">
   {% for page in section.pages %}
-  <article class="h-entry post-card">
+  <article class="h-entry">
     <h2 class="p-name"><a class="u-url" href="{{ page.permalink }}">{{ page.title }}</a></h2>
-    
     {% if page.date %}
-    <p class="post-meta"><small><time class="dt-published" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time></small></p>
+    <p><small><time class="dt-published" datetime="{{ page.date }}">{{ page.date | date(format="%Y-%m-%d") }}</time></small></p>
     {% endif %}
 
     <div class="e-summary">
@@ -41,7 +39,7 @@
       {% endif %}
     </div>
   </article>
-  <hr class="post-divider">
+  {% if not loop.last %}<hr>{% endif %}
   {% endfor %}
 </div>
 {% endif %}
