@@ -73,3 +73,5 @@ Started the actual Zig code tonight (`zig init`) and wrote the line parser:
 - Forgot for a minute that `next()` returns `[]const u8` and not `u8`, `std.fmt.parseInt` fixed that right up
 
 Currently it's all working fine.. Signing off on 29/11/2026 at 2:30AM. Let's see what I do tmrw!
+
+So.. I am back.. on 30th Nov.at 7PM.. I forgot what I was doing last time.. 
