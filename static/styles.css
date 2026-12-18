@@ -137,6 +137,26 @@ footer {
 
 .webring { white-space: nowrap; }
 
+/* the little number in the text */
+sup { font-size: 0.75em; line-height: 0; }
+sup a { text-decoration: none; }
+
+/* the footnote at the bottom: number and text on one row, smaller and quieter */
+.footnote-definition {
+  display: flex; gap: 0.6rem;
+  font-size: 0.9rem; color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+.footnote-definition p { margin: 0; }
+.footnote-definition-label { font: 0.8rem var(--mono); }
+.footnote-definition:target { color: var(--text); }
+
+/* a rule above the first footnote in a group */
+:not(.footnote-definition) + .footnote-definition {
+  border-top: 1px solid var(--rule);
+  margin-top: 2rem; padding-top: 1rem;
+}
+
 blockquote[class^="markdown-alert"] { color: var(--text); border-left-color: var(--alert, var(--muted)); }
 blockquote[class^="markdown-alert"]::before {
   content: var(--label); display: block; margin-bottom: 0.3rem;
