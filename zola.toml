@@ -30,7 +30,8 @@ github_alerts = true
 [markdown.highlighting]
 # Matches the site's dark background. The "css" option would emit
 # class-based markup for styles.css to colour instead.
-theme = "github-dark"
+light_theme = "github-light"
+dark_theme = "gruvbox-dark-hard"
 
 [extra]
 # Put your custom variables here

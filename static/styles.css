@@ -1,12 +1,12 @@
 :root {
   color-scheme: light dark;
-  --bg:     light-dark(#fdfcf9, #1b1a18);
-  --text:   light-dark(#2b2926, #d6d1c7);
-  --strong: light-dark(#14120f, #f3efe6);
-  --muted:  light-dark(#6b665e, #948e83);
-  --rule:   light-dark(#e6e2d9, #2d2b28);
-  --code:   light-dark(#f3f0e8, #232220);
-  --accent: light-dark(#8a2a2a, #e0897f);
+  --bg:     light-dark(#f9f9f7, #1d2021);
+  --text:   light-dark(#2b2926, #d4be98);
+  --strong: light-dark(#14120f, #ddc7a1);
+  --muted:  light-dark(#6b665e, #a89984);
+  --rule:   light-dark(#e3e1dc, #3c3836);
+  --code:   light-dark(#f0efeb, #282828);
+  --accent: light-dark(#2c6b58, #89b482);
   --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 }
@@ -19,6 +19,7 @@ html {
   font-family: var(--serif);
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.7;
+  scroll-padding-top: 2rem;
 }
 body { max-width: 64ch; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
 
@@ -36,7 +37,22 @@ a { color: var(--accent); text-underline-offset: 0.2em; }
 a:hover { color: var(--strong); }
 
 /* the # markers in headings */
-h1 a, h2 a, h3 a { font: 0.8em var(--mono); color: var(--muted); text-decoration: none; margin-right: 0.4em; }
+h1 a[href^="#"], h2 a[href^="#"], h3 a[href^="#"] {
+  font: 0.8em var(--mono);
+  color: var(--muted);
+  text-decoration: none;
+  margin-right: 0.4em;
+}
+
+.post-card h2 a {
+  color: var(--strong);
+  text-decoration: none;
+}
+
+.post-card h2 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
 
 /* monospace only for the machine-ish parts */
 nav, footer, small, time, code, pre { font-family: var(--mono); font-size: 0.9rem; }
@@ -64,15 +80,11 @@ main > ul > li p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 code { background: var(--code); padding: 0.1em 0.3em; }
-pre { background: var(--code); padding: 1rem; overflow-x: auto; line-height: 1.5; }
+pre { background: var(--code); border: 1px solid var(--rule); padding: 1rem; overflow-x: auto; line-height: 1.5; }
 pre code { background: none; padding: 0; }
 blockquote { border-left: 2px solid var(--rule); padding-left: 1rem; color: var(--muted); }
 img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; }
 
-footer { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 4rem;
-         padding-top: 1.25rem; border-top: 1px solid var(--rule); }
-footer a { color: var(--muted); text-decoration: none; }
-footer a:hover { color: var(--strong); }
 
 :focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; }
 
@@ -109,7 +121,7 @@ footer a:hover { color: var(--strong); }
 
 .continue-reading {
   margin-top: 1rem;
-  font-family: var(--font-mono);
+  font-family: var(--mono);
   font-size: 0.85rem;
 }
 
@@ -126,8 +138,10 @@ footer {
   margin-top: 4rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
-  font-size: 0.82rem;
 }
+
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--strong); }
 
 .footer-row {
   display: flex;
@@ -162,8 +176,10 @@ blockquote[class^="markdown-alert"]::before {
   content: var(--label); display: block; margin-bottom: 0.3rem;
   font: 0.85rem var(--mono); color: var(--alert, var(--muted));
 }
-blockquote[class="markdown-alert-note"]      { --label: "Note";      --alert: light-dark(#35597f, #8fb0d6); }
-blockquote[class="markdown-alert-tip"]       { --label: "Tip";       --alert: light-dark(#2f6b4f, #7fbf9f); }
-blockquote[class="markdown-alert-important"] { --label: "Important"; --alert: light-dark(#6b4c8a, #b79ad6); }
-blockquote[class="markdown-alert-warning"]   { --label: "Warning";   --alert: light-dark(#8a5a00, #e0a458); }
-blockquote[class="markdown-alert-caution"]   { --label: "Caution";   --alert: var(--accent); }
+blockquote[class="markdown-alert-note"]      { --label: "Note";      --alert: light-dark(#35597f, #7daea3); }
+blockquote[class="markdown-alert-tip"]       { --label: "Tip";       --alert: light-dark(#3f6833, #a9b665); }
+blockquote[class="markdown-alert-important"] { --label: "Important"; --alert: light-dark(#6b4c8a, #d3869b); }
+blockquote[class="markdown-alert-warning"]   { --label: "Warning";   --alert: light-dark(#8a5a00, #d8a657); }
+blockquote[class="markdown-alert-caution"]   { --label: "Caution";   --alert: light-dark(#9d3430, #ea6962); }
+
+.giallo-l { display: inline-block; min-height: 1lh; width: 100%; }
